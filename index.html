@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Camila 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(270deg, #ff4e50, #fc913a, #f9d423);
+    background-size: 600% 600%;
+    animation: fondo 10s ease infinite;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+@keyframes fondo {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: 70px;
+    text-shadow: 0 0 25px white;
+}
+
+.nombre {
+    font-size: 60px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.cake {
+    font-size: 120px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.velas {
+    font-size: 40px;
+}
+
+.mensaje-final {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    font-size: 26px;
+    font-weight: bold;
+    animation: aparecer 3s ease;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎉 ¡Feliz Cumpleaños! 🎂</h1>
+<div class="nombre">💖 Camila 💖</div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="velas">🕯️🕯️🕯️</div>
+
+<div class="cake" onclick="apagarVelas()">🎂</div>
+
+<div class="mensaje-final">
+🎉 Feliz cumpleaños Cami 💖<br>
+Que la pases muy bien 🥳<br>
+Te quiero mucho 💕<br>
+Que todas tus metas y deseos se cumplan ✨
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+// 🎂 apagar velas
+function apagarVelas() {
+    document.querySelector(".velas").innerHTML = "💨💨💨";
+    alert("🎉 Pedí un deseo 🎂✨");
+}
+
+// 🎆 CONFETI DE COLORES
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 100,
+        color: "hsl(" + Math.random() * 360 + ",100%,50%)"
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    confetti.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    update();
+}
+
+function update() {
+    confetti.forEach(p => {
+        p.y += Math.cos(p.d) + 2;
+        p.x += Math.sin(p.d);
+
+        if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+setInterval(draw, 20);
+</script>
+
+</body>
+</html>
